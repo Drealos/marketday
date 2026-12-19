@@ -1,6 +1,5 @@
 # MarketDay: a small market stall site that guards your budget
 
-Built by Segzy.
 
 Plan a market basket inside a budget, with agents that run in your browser.
 The front desk delegates to a basket planner, a budget guard and a receipt
