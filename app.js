@@ -25,7 +25,7 @@ function renderBasket() {
   for (const line of basket) {
     const item = CATALOG.find((i) => i.id === line.id);
     const li = document.createElement("li");
-    li.textContent = `${line.qty} x ${item.name} — ${money(item.price * line.qty)}`;
+    li.textContent = `${line.qty} x ${item.name}, ${money(item.price * line.qty)}`;
     list.append(li);
   }
   $("basket-total").textContent = money(basketTotal(basket));
@@ -38,7 +38,7 @@ function renderTrace(trace) {
     const li = document.createElement("li");
     const b = document.createElement("b");
     b.textContent = t.agent;
-    li.append(b, document.createTextNode(" — " + t.note));
+    li.append(b, document.createTextNode(", " + t.note));
     ol.append(li);
   }
 }
@@ -126,7 +126,7 @@ $("byok-clear").addEventListener("click", () => {
 
 for (const item of CATALOG) {
   const li = document.createElement("li");
-  li.textContent = `${item.name} — ${money(item.price)} / ${item.unit}`;
+  li.textContent = `${item.name}, ${money(item.price)} / ${item.unit}`;
   $("catalog").append(li);
 }
 renderBasket();

@@ -1,4 +1,4 @@
-# MarketDay — an open agentic website
+# MarketDay: an open agentic website
 
 Plan a market basket inside a budget, with agents that run in your browser.
 The front desk delegates to a basket planner, a budget guard and a receipt
@@ -14,39 +14,39 @@ placed and no payment is taken.
 
 Small shops and market stalls are where most of the world actually buys
 food, and their customers shop with a hard budget and expensive data.
-MarketDay shows what an agentic website looks like for them: it loads fast
-as plain static files, works with **no API key and no account**, never
-changes your basket or contacts another site without asking, and proves
-what it did with a receipt instead of asking you to trust it.
+MarketDay is built for that shopper. It is plain static files, so it loads
+fast. It needs **no API key and no account**. It asks before it changes
+your basket or contacts another site. Then it gives you a receipt you can
+check yourself.
 
 ## How it conforms (Worldwide Agentic Web MVP Profile 0.3)
 
-- **Published manifest** — `agent-manifest.json` names the network
+- **Published manifest:** `agent-manifest.json` names the network
   (`marketday`), its front agent (`front_desk`), the resolved network
   definition, router metadata, a closed peer policy and site actions.
-- **Portable network definition** — `marketday.network.json` is a data-only
+- **Portable network definition:** `marketday.network.json` is a data-only
   Neuro SAN-shaped graph: four agents with descriptions, instructions,
   invocation schemas and delegation edges. No includes, no local paths.
-- **Browser runtime** — `runtime.js` loads and validates the manifest and
+- **Browser runtime:** `runtime.js` loads and validates the manifest and
   network in the tab, rejects duplicates, missing references and cycles,
   runs the graph with step and time limits, and shows a live agent trace.
-- **Consent before contact** — basket writes and peer loading are gated by
+- **Consent before contact:** basket writes and peer loading are gated by
   a runtime-owned consent card. Declining means nothing is fetched and
   nothing changes; the tests prove both paths.
-- **Peer composition** — `links.json` binds the symbolic `nutrition`
+- **Peer composition:** `links.json` binds the symbolic `nutrition`
   reference to `./peer/nutrition`. After consent, the runtime fetches
   `peer/agent-manifest.json`, selects the network by exact name (never a
   fallback), validates it, and runs it locally. The peer inherits this
   site's router settings and receives no private context: `sly_data` is
   deny-by-default and MarketDay allows no fields across.
-- **Pluggable inference** — deterministic local mode by default, so judges
+- **Pluggable inference:** deterministic local mode by default, so judges
   and low-data visitors are never blocked by a provider. Optional
   bring-your-own-key panel for any OpenAI-compatible router (default
   Mozilla Otari): the key lives only in the tab session, is sent only to
   the chosen router, and can be deleted in one click.
-- **Reusable building block** — consent receipts (`createReceipt` /
-  `verifyReceipt` in `lib/core.mjs`) are a small zero-dependency component
-  other agentic sites can copy to prove a visitor approved an action.
+- **Receipt code:** `createReceipt` and `verifyReceipt` in `lib/core.mjs`
+  have no dependencies. Other sites can copy them to prove a visitor
+  approved an action.
 
 ## Run it
 
