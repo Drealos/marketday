@@ -1,0 +1,1 @@
+{"description":"MarketDay: an open agentic website. Budget-guarded market basket planned by agents running in the browser, consent before writes and peer contact, verifiable receipts.","name":"marketday","private":true,"scripts":{"serve":"python3 -m http.server 8080","test":"node --test"},"type":"module","version":"1.0.0"}

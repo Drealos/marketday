@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketDay — an open agentic website</title>
+<meta name="description" content="Plan a market basket inside a budget with agents that run in your browser. Consent before writes and peer contact, verifiable receipts, works with no API key.">
+<link rel="stylesheet" href="./styles.css">
+<link rel="alternate" type="application/json" href="./agent-manifest.json" title="Agent manifest">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Open agentic website · demo stall, sample prices</p>
+    <h1>MarketDay</h1>
+    <p class="lede">Tell the agents what you need. They price it from the catalog, guard your budget,
+    ask before they change anything or contact a peer site, and hand you a receipt anyone can verify.
+    Everything runs in this tab. No account, no key needed.</p>
+    <p class="links">
+      <a href="./agent-manifest.json">agent-manifest.json</a>
+      <a href="./marketday.network.json">marketday.network.json</a>
+      <a href="./runtime.js">runtime.js</a>
+      <a href="./links.json">links.json</a>
+      <a href="./peer/agent-manifest.json">peer manifest</a>
+    </p>
+    <p id="site-status" class="status">Loading published agent network…</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card" aria-label="Talk to the agents">
+    <h2>Talk to the front desk</h2>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="ask-form">
+      <label class="sr" for="ask">Your request</label>
+      <input id="ask" type="text" autocomplete="off"
+        placeholder="add two rice and one beans, budget 5000">
+      <button type="submit">Ask agents</button>
+    </form>
+    <div class="chips">
+      <button data-ask="add two rice and one beans, budget 5000">Add rice + beans, budget ₦5,000</button>
+      <button data-ask="plan the cheapest basket under 4000">Cheapest basket under ₦4,000</button>
+      <button data-ask="is beans good for protein? ask the nutrition peer">Ask nutrition peer</button>
+      <button data-ask="give me a receipt for my basket">Get a receipt</button>
+    </div>
+    <h3>Agent trace</h3>
+    <ol id="trace" class="trace"><li>Waiting for your first request.</li></ol>
+    <div id="receipt-box" hidden>
+      <h3>Consent receipt</h3>
+      <pre id="receipt"></pre>
+      <button id="verify-receipt" type="button">Verify hash</button>
+      <span id="verify-result"></span>
+    </div>
+  </section>
+
+  <aside>
+    <section class="card" aria-label="Basket">
+      <h2>Your basket</h2>
+      <ul id="basket"><li class="muted">Empty. Ask the agents to add something.</li></ul>
+      <p class="total">Total <strong id="basket-total">₦0</strong></p>
+      <label>Budget (₦) <input id="budget" type="number" min="0" step="100" placeholder="5000"></label>
+      <p id="budget-note" class="muted"></p>
+    </section>
+
+    <section class="card" aria-label="Catalog">
+      <h2>Catalog</h2>
+      <ul id="catalog" class="catalog"></ul>
+    </section>
+
+    <section class="card" aria-label="Bring your own key">
+      <h2>Optional: your own model key</h2>
+      <p class="muted">Local mode already works with no key. If you add one, it stays in this
+      tab session and is sent only to the router you choose, never to peer sites.</p>
+      <label>Router base URL <input id="byok-url" type="url" value="https://api.otari.ai/api/v1"></label>
+      <label>Model <input id="byok-model" type="text" placeholder="model name from your router"></label>
+      <label>API key <input id="byok-key" type="password" autocomplete="off" placeholder="not stored on any server"></label>
+      <div class="row">
+        <button id="byok-save" type="button">Use key this session</button>
+        <button id="byok-clear" type="button">Delete key</button>
+      </div>
+      <p id="byok-note" class="muted">Local deterministic mode is on.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="wrap">
+  <p>Built for the Open Agentic Web Challenge. Conforms to the Worldwide Agentic Web
+  MVP Profile 0.3 shape: published manifest, resolved network definition, browser runtime,
+  consent before peer contact, private context deny-by-default, optional BYOK.
+  Demo stall with sample prices; no real orders are placed.</p>
+</footer>
+
+<dialog id="consent">
+  <h2 id="consent-title">Confirm</h2>
+  <p id="consent-detail"></p>
+  <div class="row">
+    <button id="consent-yes" type="button">Yes, go ahead</button>
+    <button id="consent-no" type="button">No</button>
+  </div>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
